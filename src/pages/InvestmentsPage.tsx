@@ -359,6 +359,15 @@ const InvestmentsPage = () => {
                 ))
               )}
             </TableBody>
+            {withdrawals.length > 0 && (
+              <TableFooter>
+                <TableRow>
+                  <TableCell colSpan={3} className="font-medium">Total retirado</TableCell>
+                  <TableCell className="text-right font-bold">{fmtMoney(totals.withdrawn)}</TableCell>
+                  <TableCell />
+                </TableRow>
+              </TableFooter>
+            )}
           </Table>
         </CardContent>
       </Card>
