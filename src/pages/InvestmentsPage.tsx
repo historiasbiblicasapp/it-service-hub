@@ -260,7 +260,7 @@ const InvestmentsPage = () => {
           <CardContent className="text-lg md:text-xl font-bold text-destructive">{fmtMoney(totals.withdrawn)}</CardContent>
         </Card>
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Ganho real</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Ganhos - Investimentos</CardTitle></CardHeader>
           <CardContent className={`text-lg md:text-xl font-bold ${totals.realGain >= 0 ? "text-emerald-600" : "text-destructive"}`}>{fmtMoney(totals.realGain)}</CardContent>
         </Card>
         <Card>
@@ -359,6 +359,15 @@ const InvestmentsPage = () => {
                 ))
               )}
             </TableBody>
+            {withdrawals.length > 0 && (
+              <TableFooter>
+                <TableRow>
+                  <TableCell colSpan={3} className="font-medium">Total retirado</TableCell>
+                  <TableCell className="text-right font-bold">{fmtMoney(totals.withdrawn)}</TableCell>
+                  <TableCell />
+                </TableRow>
+              </TableFooter>
+            )}
           </Table>
         </CardContent>
       </Card>
