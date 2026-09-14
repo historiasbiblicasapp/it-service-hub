@@ -468,13 +468,26 @@ const InvestmentsPage = () => {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>Data da retirada</Label>
+                <Label>Data do pedido</Label>
                 <Input type="date" value={wDate} onChange={(e) => setWDate(e.target.value)} />
               </div>
               <div>
-                <Label>Valor (R$)</Label>
+                <Label>Data do depósito</Label>
+                <Input type="date" value={wDepositDate} onChange={(e) => setWDepositDate(e.target.value)} />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <Label>Valor solicitado (R$)</Label>
                 <Input type="number" step="0.01" value={wAmount} onChange={(e) => setWAmount(e.target.value)} />
               </div>
+              <div>
+                <Label>Desconto (%)</Label>
+                <Input type="number" step="0.01" value={wFee} onChange={(e) => setWFee(e.target.value)} />
+              </div>
+            </div>
+            <div className="rounded-md border bg-muted/40 p-3 text-sm">
+              Valor que você recebe: <span className="font-bold">{fmtMoney(wNet)}</span>
             </div>
             <div>
               <Label>Observação (opcional)</Label>
