@@ -47,7 +47,7 @@ const InvestmentsPage = () => {
   const [invDesc, setInvDesc] = useState("");
   const [invAmount, setInvAmount] = useState("");
   const [invRate, setInvRate] = useState("");
-  const [invReturn, setInvReturn] = useState("");
+
 
   // withdrawal form
   const [wOpen, setWOpen] = useState(false);
@@ -85,29 +85,14 @@ const InvestmentsPage = () => {
     load();
   }, []);
 
-  // auto-calculate expected return from rate
-  const onRateChange = (value: string) => {
-    setInvRate(value);
-    const base = parseFloat(invAmount);
-    const rate = parseFloat(value);
-    if (!isNaN(base) && !isNaN(rate)) setInvReturn(((base * rate) / 100).toFixed(2));
-  };
-
-  const onAmountChange = (value: string) => {
-    setInvAmount(value);
-    const base = parseFloat(value);
-    const rate = parseFloat(invRate);
-    if (!isNaN(base) && !isNaN(rate)) setInvReturn(((base * rate) / 100).toFixed(2));
-  };
-
   const resetInv = () => {
     setEditingInv(null);
     setInvDate(todayISO());
     setInvDesc("");
     setInvAmount("");
     setInvRate("");
-    setInvReturn("");
   };
+
 
   const openNewInv = () => {
     resetInv();
@@ -120,8 +105,8 @@ const InvestmentsPage = () => {
     setInvDesc(i.description || "");
     setInvAmount(String(i.amount));
     setInvRate(String(i.rate_percent));
-    setInvReturn(String(i.expected_return));
     setInvOpen(true);
+
   };
 
   const saveInv = async () => {
@@ -134,8 +119,9 @@ const InvestmentsPage = () => {
       description: invDesc.trim() || null,
       amount: parseFloat(invAmount),
       rate_percent: invRate ? parseFloat(invRate) : 0,
-      expected_return: invReturn ? parseFloat(invReturn) : 0,
+      expected_return: 0,
     };
+
     const { error } = editingInv
       ? await supabase.from("investments").update(payload).eq("id", editingInv.id)
       : await supabase.from("investments").insert(payload);
