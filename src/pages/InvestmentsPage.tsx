@@ -23,13 +23,17 @@ type Withdrawal = {
   id: string;
   investment_id: string;
   withdrawal_date: string;
+  request_date: string | null;
+  deposit_date: string | null;
+  fee_percent: number;
+  net_amount: number;
   amount: number;
   notes: string | null;
 };
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
 const fmtMoney = (n: number) => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const fmtDate = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("pt-BR");
+const fmtDate = (d?: string | null) => (d ? new Date(d + "T00:00:00").toLocaleDateString("pt-BR") : "-");
 
 const InvestmentsPage = () => {
   const [investments, setInvestments] = useState<Investment[]>([]);
@@ -50,8 +54,17 @@ const InvestmentsPage = () => {
   const [editingW, setEditingW] = useState<Withdrawal | null>(null);
   const [wInvestmentId, setWInvestmentId] = useState("");
   const [wDate, setWDate] = useState(todayISO());
+  const [wDepositDate, setWDepositDate] = useState("");
   const [wAmount, setWAmount] = useState("");
+  const [wFee, setWFee] = useState("6");
   const [wNotes, setWNotes] = useState("");
+
+  const wNet = (() => {
+    const a = parseFloat(wAmount);
+    const f = parseFloat(wFee);
+    if (isNaN(a)) return 0;
+    return a - (a * (isNaN(f) ? 0 : f)) / 100;
+  })();
 
   const load = async () => {
     setLoading(true);
@@ -150,7 +163,9 @@ const InvestmentsPage = () => {
     setEditingW(null);
     setWInvestmentId(investments[0]?.id || "");
     setWDate(todayISO());
+    setWDepositDate("");
     setWAmount("");
+    setWFee("6");
     setWNotes("");
   };
 
@@ -163,8 +178,10 @@ const InvestmentsPage = () => {
   const openEditW = (w: Withdrawal) => {
     setEditingW(w);
     setWInvestmentId(w.investment_id);
-    setWDate(w.withdrawal_date);
+    setWDate(w.request_date || w.withdrawal_date);
+    setWDepositDate(w.deposit_date || "");
     setWAmount(String(w.amount));
+    setWFee(String(w.fee_percent ?? 6));
     setWNotes(w.notes || "");
     setWOpen(true);
   };
@@ -176,7 +193,11 @@ const InvestmentsPage = () => {
     }
     const payload = {
       investment_id: wInvestmentId,
-      withdrawal_date: wDate,
+      withdrawal_date: wDepositDate || wDate,
+      request_date: wDate,
+      deposit_date: wDepositDate || null,
+      fee_percent: wFee ? parseFloat(wFee) : 0,
+      net_amount: Number(wNet.toFixed(2)),
       amount: parseFloat(wAmount),
       notes: wNotes.trim() || null,
     };
@@ -207,12 +228,14 @@ const InvestmentsPage = () => {
     const invested = investments.reduce((s, i) => s + Number(i.amount), 0);
     const expected = investments.reduce((s, i) => s + Number(i.expected_return), 0);
     const withdrawn = withdrawals.reduce((s, w) => s + Number(w.amount), 0);
+    const received = withdrawals.reduce((s, w) => s + Number(w.net_amount ?? 0), 0);
     return {
       invested,
       expected,
       withdrawn,
+      received,
       balance: invested + expected - withdrawn,
-      realGain: withdrawn - invested,
+      realGain: received - invested,
     };
   }, [investments, withdrawals]);
 
@@ -246,7 +269,7 @@ const InvestmentsPage = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Total investido</CardTitle></CardHeader>
           <CardContent className="text-lg md:text-xl font-bold">{fmtMoney(totals.invested)}</CardContent>
@@ -256,8 +279,12 @@ const InvestmentsPage = () => {
           <CardContent className="text-lg md:text-xl font-bold text-primary">{fmtMoney(totals.expected)}</CardContent>
         </Card>
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Total retirado</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Total solicitado</CardTitle></CardHeader>
           <CardContent className="text-lg md:text-xl font-bold text-destructive">{fmtMoney(totals.withdrawn)}</CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Total recebido (c/ desconto)</CardTitle></CardHeader>
+          <CardContent className="text-lg md:text-xl font-bold">{fmtMoney(totals.received)}</CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Ganhos - Investimentos</CardTitle></CardHeader>
@@ -330,25 +357,31 @@ const InvestmentsPage = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Data</TableHead>
+                <TableHead>Data do pedido</TableHead>
+                <TableHead>Data do depósito</TableHead>
                 <TableHead>Investimento</TableHead>
                 <TableHead>Observação</TableHead>
-                <TableHead className="text-right">Valor</TableHead>
+                <TableHead className="text-right">Valor pedido</TableHead>
+                <TableHead className="text-right">Desconto</TableHead>
+                <TableHead className="text-right">Recebido</TableHead>
                 <TableHead className="w-[110px]">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground">Carregando...</TableCell></TableRow>
+                <TableRow><TableCell colSpan={8} className="text-center text-muted-foreground">Carregando...</TableCell></TableRow>
               ) : withdrawals.length === 0 ? (
-                <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground">Nenhuma retirada lançada.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={8} className="text-center text-muted-foreground">Nenhuma retirada lançada.</TableCell></TableRow>
               ) : (
                 withdrawals.map((w) => (
                   <TableRow key={w.id}>
-                    <TableCell>{fmtDate(w.withdrawal_date)}</TableCell>
+                    <TableCell>{fmtDate(w.request_date || w.withdrawal_date)}</TableCell>
+                    <TableCell>{fmtDate(w.deposit_date)}</TableCell>
                     <TableCell className="text-sm">{invLabel(w.investment_id)}</TableCell>
                     <TableCell>{w.notes || "-"}</TableCell>
                     <TableCell className="text-right font-medium">{fmtMoney(Number(w.amount))}</TableCell>
+                    <TableCell className="text-right text-muted-foreground">{Number(w.fee_percent ?? 0)}%</TableCell>
+                    <TableCell className="text-right font-medium">{fmtMoney(Number(w.net_amount ?? 0))}</TableCell>
                     <TableCell>
                       <div className="flex gap-1">
                         <Button size="icon" variant="ghost" onClick={() => openEditW(w)}><Pencil className="w-4 h-4" /></Button>
@@ -362,8 +395,10 @@ const InvestmentsPage = () => {
             {withdrawals.length > 0 && (
               <TableFooter>
                 <TableRow>
-                  <TableCell colSpan={3} className="font-medium">Total retirado</TableCell>
+                  <TableCell colSpan={4} className="font-medium">Totais</TableCell>
                   <TableCell className="text-right font-bold">{fmtMoney(totals.withdrawn)}</TableCell>
+                  <TableCell />
+                  <TableCell className="text-right font-bold">{fmtMoney(totals.received)}</TableCell>
                   <TableCell />
                 </TableRow>
               </TableFooter>
@@ -433,13 +468,26 @@ const InvestmentsPage = () => {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>Data da retirada</Label>
+                <Label>Data do pedido</Label>
                 <Input type="date" value={wDate} onChange={(e) => setWDate(e.target.value)} />
               </div>
               <div>
-                <Label>Valor (R$)</Label>
+                <Label>Data do depósito</Label>
+                <Input type="date" value={wDepositDate} onChange={(e) => setWDepositDate(e.target.value)} />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <Label>Valor solicitado (R$)</Label>
                 <Input type="number" step="0.01" value={wAmount} onChange={(e) => setWAmount(e.target.value)} />
               </div>
+              <div>
+                <Label>Desconto (%)</Label>
+                <Input type="number" step="0.01" value={wFee} onChange={(e) => setWFee(e.target.value)} />
+              </div>
+            </div>
+            <div className="rounded-md border bg-muted/40 p-3 text-sm">
+              Valor que você recebe: <span className="font-bold">{fmtMoney(wNet)}</span>
             </div>
             <div>
               <Label>Observação (opcional)</Label>

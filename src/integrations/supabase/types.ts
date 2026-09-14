@@ -104,27 +104,39 @@ export type Database = {
         Row: {
           amount: number
           created_at: string
+          deposit_date: string | null
+          fee_percent: number
           id: string
           investment_id: string
+          net_amount: number
           notes: string | null
+          request_date: string | null
           updated_at: string
           withdrawal_date: string
         }
         Insert: {
           amount?: number
           created_at?: string
+          deposit_date?: string | null
+          fee_percent?: number
           id?: string
           investment_id: string
+          net_amount?: number
           notes?: string | null
+          request_date?: string | null
           updated_at?: string
           withdrawal_date?: string
         }
         Update: {
           amount?: number
           created_at?: string
+          deposit_date?: string | null
+          fee_percent?: number
           id?: string
           investment_id?: string
+          net_amount?: number
           notes?: string | null
+          request_date?: string | null
           updated_at?: string
           withdrawal_date?: string
         }
