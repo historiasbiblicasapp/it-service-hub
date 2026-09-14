@@ -279,8 +279,12 @@ const InvestmentsPage = () => {
           <CardContent className="text-lg md:text-xl font-bold text-primary">{fmtMoney(totals.expected)}</CardContent>
         </Card>
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Total retirado</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Total solicitado</CardTitle></CardHeader>
           <CardContent className="text-lg md:text-xl font-bold text-destructive">{fmtMoney(totals.withdrawn)}</CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Total recebido (c/ desconto)</CardTitle></CardHeader>
+          <CardContent className="text-lg md:text-xl font-bold">{fmtMoney(totals.received)}</CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Ganhos - Investimentos</CardTitle></CardHeader>
