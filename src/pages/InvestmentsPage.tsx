@@ -178,8 +178,10 @@ const InvestmentsPage = () => {
   const openEditW = (w: Withdrawal) => {
     setEditingW(w);
     setWInvestmentId(w.investment_id);
-    setWDate(w.withdrawal_date);
+    setWDate(w.request_date || w.withdrawal_date);
+    setWDepositDate(w.deposit_date || "");
     setWAmount(String(w.amount));
+    setWFee(String(w.fee_percent ?? 6));
     setWNotes(w.notes || "");
     setWOpen(true);
   };
