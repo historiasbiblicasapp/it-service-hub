@@ -269,7 +269,7 @@ const InvestmentsPage = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Total investido</CardTitle></CardHeader>
           <CardContent className="text-lg md:text-xl font-bold">{fmtMoney(totals.invested)}</CardContent>
