@@ -257,7 +257,8 @@ const InvestmentsPage = () => {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold">Investimento</h1>
-          <p className="text-muted-foreground text-sm">Registre seus investimentos, o rendimento previsto e as retiradas.</p>
+          <p className="text-muted-foreground text-sm">Registre seus investimentos e as retiradas.</p>
+
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => openNewW()} disabled={investments.length === 0}>
@@ -269,14 +270,10 @@ const InvestmentsPage = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Total investido</CardTitle></CardHeader>
           <CardContent className="text-lg md:text-xl font-bold">{fmtMoney(totals.invested)}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Rendimento previsto</CardTitle></CardHeader>
-          <CardContent className="text-lg md:text-xl font-bold text-primary">{fmtMoney(totals.expected)}</CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Total solicitado</CardTitle></CardHeader>
@@ -290,11 +287,8 @@ const InvestmentsPage = () => {
           <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Ganhos - Investimentos</CardTitle></CardHeader>
           <CardContent className={`text-lg md:text-xl font-bold ${totals.realGain >= 0 ? "text-emerald-600" : "text-destructive"}`}>{fmtMoney(totals.realGain)}</CardContent>
         </Card>
-        <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground font-medium">Saldo estimado</CardTitle></CardHeader>
-          <CardContent className="text-lg md:text-xl font-bold">{fmtMoney(totals.balance)}</CardContent>
-        </Card>
       </div>
+
 
       <Card>
         <CardHeader><CardTitle className="text-base flex items-center gap-2"><TrendingUp className="w-4 h-4" /> Investimentos</CardTitle></CardHeader>
