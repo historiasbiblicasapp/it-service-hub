@@ -54,8 +54,17 @@ const InvestmentsPage = () => {
   const [editingW, setEditingW] = useState<Withdrawal | null>(null);
   const [wInvestmentId, setWInvestmentId] = useState("");
   const [wDate, setWDate] = useState(todayISO());
+  const [wDepositDate, setWDepositDate] = useState("");
   const [wAmount, setWAmount] = useState("");
+  const [wFee, setWFee] = useState("6");
   const [wNotes, setWNotes] = useState("");
+
+  const wNet = (() => {
+    const a = parseFloat(wAmount);
+    const f = parseFloat(wFee);
+    if (isNaN(a)) return 0;
+    return a - (a * (isNaN(f) ? 0 : f)) / 100;
+  })();
 
   const load = async () => {
     setLoading(true);
