@@ -23,13 +23,17 @@ type Withdrawal = {
   id: string;
   investment_id: string;
   withdrawal_date: string;
+  request_date: string | null;
+  deposit_date: string | null;
+  fee_percent: number;
+  net_amount: number;
   amount: number;
   notes: string | null;
 };
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
 const fmtMoney = (n: number) => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const fmtDate = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("pt-BR");
+const fmtDate = (d?: string | null) => (d ? new Date(d + "T00:00:00").toLocaleDateString("pt-BR") : "-");
 
 const InvestmentsPage = () => {
   const [investments, setInvestments] = useState<Investment[]>([]);
