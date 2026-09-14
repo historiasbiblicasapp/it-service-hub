@@ -47,7 +47,7 @@ const InvestmentsPage = () => {
   const [invDesc, setInvDesc] = useState("");
   const [invAmount, setInvAmount] = useState("");
   const [invRate, setInvRate] = useState("");
-  const [invReturn, setInvReturn] = useState("");
+
 
   // withdrawal form
   const [wOpen, setWOpen] = useState(false);
@@ -85,29 +85,14 @@ const InvestmentsPage = () => {
     load();
   }, []);
 
-  // auto-calculate expected return from rate
-  const onRateChange = (value: string) => {
-    setInvRate(value);
-    const base = parseFloat(invAmount);
-    const rate = parseFloat(value);
-    if (!isNaN(base) && !isNaN(rate)) setInvReturn(((base * rate) / 100).toFixed(2));
-  };
-
-  const onAmountChange = (value: string) => {
-    setInvAmount(value);
-    const base = parseFloat(value);
-    const rate = parseFloat(invRate);
-    if (!isNaN(base) && !isNaN(rate)) setInvReturn(((base * rate) / 100).toFixed(2));
-  };
-
   const resetInv = () => {
     setEditingInv(null);
     setInvDate(todayISO());
     setInvDesc("");
     setInvAmount("");
     setInvRate("");
-    setInvReturn("");
   };
+
 
   const openNewInv = () => {
     resetInv();
@@ -120,8 +105,8 @@ const InvestmentsPage = () => {
     setInvDesc(i.description || "");
     setInvAmount(String(i.amount));
     setInvRate(String(i.rate_percent));
-    setInvReturn(String(i.expected_return));
     setInvOpen(true);
+
   };
 
   const saveInv = async () => {
@@ -134,8 +119,9 @@ const InvestmentsPage = () => {
       description: invDesc.trim() || null,
       amount: parseFloat(invAmount),
       rate_percent: invRate ? parseFloat(invRate) : 0,
-      expected_return: invReturn ? parseFloat(invReturn) : 0,
+      expected_return: 0,
     };
+
     const { error } = editingInv
       ? await supabase.from("investments").update(payload).eq("id", editingInv.id)
       : await supabase.from("investments").insert(payload);
@@ -300,24 +286,23 @@ const InvestmentsPage = () => {
                 <TableHead>Descrição</TableHead>
                 <TableHead className="text-right">Investido</TableHead>
                 <TableHead className="text-right">Taxa</TableHead>
-                <TableHead className="text-right">Vai render</TableHead>
                 <TableHead className="text-right">Retirado</TableHead>
                 <TableHead className="w-[150px]">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground">Carregando...</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground">Carregando...</TableCell></TableRow>
               ) : investments.length === 0 ? (
-                <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground">Nenhum investimento registrado.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground">Nenhum investimento registrado.</TableCell></TableRow>
               ) : (
+
                 investments.map((i) => (
                   <TableRow key={i.id}>
                     <TableCell>{fmtDate(i.investment_date)}</TableCell>
                     <TableCell>{i.description || "-"}</TableCell>
                     <TableCell className="text-right font-medium">{fmtMoney(Number(i.amount))}</TableCell>
                     <TableCell className="text-right">{Number(i.rate_percent) ? `${Number(i.rate_percent)}%` : "-"}</TableCell>
-                    <TableCell className="text-right text-primary">{fmtMoney(Number(i.expected_return))}</TableCell>
                     <TableCell className="text-right">{fmtMoney(withdrawnByInvestment[i.id] || 0)}</TableCell>
                     <TableCell>
                       <div className="flex gap-1">
@@ -330,6 +315,7 @@ const InvestmentsPage = () => {
                     </TableCell>
                   </TableRow>
                 ))
+
               )}
             </TableBody>
             {investments.length > 0 && (
@@ -337,10 +323,11 @@ const InvestmentsPage = () => {
                 <TableRow>
                   <TableCell colSpan={2} className="font-medium">Total investido</TableCell>
                   <TableCell className="text-right font-bold">{fmtMoney(totals.invested)}</TableCell>
-                  <TableCell colSpan={4} />
+                  <TableCell colSpan={3} />
                 </TableRow>
               </TableFooter>
             )}
+
           </Table>
         </CardContent>
       </Card>
