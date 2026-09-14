@@ -193,7 +193,11 @@ const InvestmentsPage = () => {
     }
     const payload = {
       investment_id: wInvestmentId,
-      withdrawal_date: wDate,
+      withdrawal_date: wDepositDate || wDate,
+      request_date: wDate,
+      deposit_date: wDepositDate || null,
+      fee_percent: wFee ? parseFloat(wFee) : 0,
+      net_amount: Number(wNet.toFixed(2)),
       amount: parseFloat(wAmount),
       notes: wNotes.trim() || null,
     };
