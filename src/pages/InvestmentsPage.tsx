@@ -163,7 +163,9 @@ const InvestmentsPage = () => {
     setEditingW(null);
     setWInvestmentId(investments[0]?.id || "");
     setWDate(todayISO());
+    setWDepositDate("");
     setWAmount("");
+    setWFee("6");
     setWNotes("");
   };
 
