@@ -303,7 +303,6 @@ const InvestmentsPage = () => {
                     <TableCell>{i.description || "-"}</TableCell>
                     <TableCell className="text-right font-medium">{fmtMoney(Number(i.amount))}</TableCell>
                     <TableCell className="text-right">{Number(i.rate_percent) ? `${Number(i.rate_percent)}%` : "-"}</TableCell>
-                    <TableCell className="text-right text-primary">{fmtMoney(Number(i.expected_return))}</TableCell>
                     <TableCell className="text-right">{fmtMoney(withdrawnByInvestment[i.id] || 0)}</TableCell>
                     <TableCell>
                       <div className="flex gap-1">
@@ -316,6 +315,7 @@ const InvestmentsPage = () => {
                     </TableCell>
                   </TableRow>
                 ))
+
               )}
             </TableBody>
             {investments.length > 0 && (
@@ -323,10 +323,11 @@ const InvestmentsPage = () => {
                 <TableRow>
                   <TableCell colSpan={2} className="font-medium">Total investido</TableCell>
                   <TableCell className="text-right font-bold">{fmtMoney(totals.invested)}</TableCell>
-                  <TableCell colSpan={4} />
+                  <TableCell colSpan={3} />
                 </TableRow>
               </TableFooter>
             )}
+
           </Table>
         </CardContent>
       </Card>
