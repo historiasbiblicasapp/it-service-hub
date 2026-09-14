@@ -357,25 +357,31 @@ const InvestmentsPage = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Data</TableHead>
+                <TableHead>Data do pedido</TableHead>
+                <TableHead>Data do depósito</TableHead>
                 <TableHead>Investimento</TableHead>
                 <TableHead>Observação</TableHead>
-                <TableHead className="text-right">Valor</TableHead>
+                <TableHead className="text-right">Valor pedido</TableHead>
+                <TableHead className="text-right">Desconto</TableHead>
+                <TableHead className="text-right">Recebido</TableHead>
                 <TableHead className="w-[110px]">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground">Carregando...</TableCell></TableRow>
+                <TableRow><TableCell colSpan={8} className="text-center text-muted-foreground">Carregando...</TableCell></TableRow>
               ) : withdrawals.length === 0 ? (
-                <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground">Nenhuma retirada lançada.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={8} className="text-center text-muted-foreground">Nenhuma retirada lançada.</TableCell></TableRow>
               ) : (
                 withdrawals.map((w) => (
                   <TableRow key={w.id}>
-                    <TableCell>{fmtDate(w.withdrawal_date)}</TableCell>
+                    <TableCell>{fmtDate(w.request_date || w.withdrawal_date)}</TableCell>
+                    <TableCell>{fmtDate(w.deposit_date)}</TableCell>
                     <TableCell className="text-sm">{invLabel(w.investment_id)}</TableCell>
                     <TableCell>{w.notes || "-"}</TableCell>
                     <TableCell className="text-right font-medium">{fmtMoney(Number(w.amount))}</TableCell>
+                    <TableCell className="text-right text-muted-foreground">{Number(w.fee_percent ?? 0)}%</TableCell>
+                    <TableCell className="text-right font-medium">{fmtMoney(Number(w.net_amount ?? 0))}</TableCell>
                     <TableCell>
                       <div className="flex gap-1">
                         <Button size="icon" variant="ghost" onClick={() => openEditW(w)}><Pencil className="w-4 h-4" /></Button>
@@ -389,8 +395,10 @@ const InvestmentsPage = () => {
             {withdrawals.length > 0 && (
               <TableFooter>
                 <TableRow>
-                  <TableCell colSpan={3} className="font-medium">Total retirado</TableCell>
+                  <TableCell colSpan={4} className="font-medium">Totais</TableCell>
                   <TableCell className="text-right font-bold">{fmtMoney(totals.withdrawn)}</TableCell>
+                  <TableCell />
+                  <TableCell className="text-right font-bold">{fmtMoney(totals.received)}</TableCell>
                   <TableCell />
                 </TableRow>
               </TableFooter>
