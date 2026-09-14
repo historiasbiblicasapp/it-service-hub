@@ -228,12 +228,14 @@ const InvestmentsPage = () => {
     const invested = investments.reduce((s, i) => s + Number(i.amount), 0);
     const expected = investments.reduce((s, i) => s + Number(i.expected_return), 0);
     const withdrawn = withdrawals.reduce((s, w) => s + Number(w.amount), 0);
+    const received = withdrawals.reduce((s, w) => s + Number(w.net_amount ?? 0), 0);
     return {
       invested,
       expected,
       withdrawn,
+      received,
       balance: invested + expected - withdrawn,
-      realGain: withdrawn - invested,
+      realGain: received - invested,
     };
   }, [investments, withdrawals]);
 
