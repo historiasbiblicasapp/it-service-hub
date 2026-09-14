@@ -286,17 +286,17 @@ const InvestmentsPage = () => {
                 <TableHead>Descrição</TableHead>
                 <TableHead className="text-right">Investido</TableHead>
                 <TableHead className="text-right">Taxa</TableHead>
-                <TableHead className="text-right">Vai render</TableHead>
                 <TableHead className="text-right">Retirado</TableHead>
                 <TableHead className="w-[150px]">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground">Carregando...</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground">Carregando...</TableCell></TableRow>
               ) : investments.length === 0 ? (
-                <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground">Nenhum investimento registrado.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground">Nenhum investimento registrado.</TableCell></TableRow>
               ) : (
+
                 investments.map((i) => (
                   <TableRow key={i.id}>
                     <TableCell>{fmtDate(i.investment_date)}</TableCell>
