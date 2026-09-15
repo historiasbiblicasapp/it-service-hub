@@ -402,18 +402,12 @@ const InvestmentsPage = () => {
               </div>
               <div>
                 <Label>Valor investido (R$)</Label>
-                <Input type="number" step="0.01" value={invAmount} onChange={(e) => onAmountChange(e.target.value)} />
+                <Input type="number" step="0.01" value={invAmount} onChange={(e) => setInvAmount(e.target.value)} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <Label>Taxa de rendimento (%)</Label>
-                <Input type="number" step="0.01" value={invRate} onChange={(e) => onRateChange(e.target.value)} placeholder="Ex.: 1,2" />
-              </div>
-              <div>
-                <Label>Quanto vai render (R$)</Label>
-                <Input type="number" step="0.01" value={invReturn} onChange={(e) => setInvReturn(e.target.value)} />
-              </div>
+            <div>
+              <Label>Taxa de rendimento (%)</Label>
+              <Input type="number" step="0.01" value={invRate} onChange={(e) => setInvRate(e.target.value)} placeholder="Ex.: 1,2" />
             </div>
             <div>
               <Label>Descrição (opcional)</Label>
