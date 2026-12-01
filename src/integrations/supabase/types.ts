@@ -24,6 +24,7 @@ export type Database = {
           observation: string | null
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -51,6 +52,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           icon?: string | null
@@ -74,6 +76,7 @@ export type Database = {
           expense_date: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category_id: string
@@ -114,6 +117,7 @@ export type Database = {
           updated_at: string
           withdrawal_date: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -161,6 +165,7 @@ export type Database = {
           rate_percent: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -192,6 +197,7 @@ export type Database = {
           km_rodado: number
           record_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -219,6 +225,7 @@ export type Database = {
           notes: string | null
           service_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -252,6 +259,7 @@ export type Database = {
           paid: boolean
           payment_date: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category?: string | null
@@ -294,6 +302,7 @@ export type Database = {
           status: Database["public"]["Enums"]["order_status"]
           total_cost: number
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -342,6 +351,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           cost?: number
